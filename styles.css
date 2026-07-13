@@ -1,0 +1,2278 @@
+/* ========================================
+   TERN LINK B7 – STYLES
+   Font: Poppins 400 (regular) & 600 (semibold)
+   ======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --green: #87a330;
+  --green-dark: #3d5016;
+  --green-footer: #2d3f10;
+  --green-btn: #6e9020;
+  --bg-warm: #f0e9df;
+  --bg-card: #F9F4EB;
+  --text-dark: #324D3F;
+  --text-body: #3b3b3b;
+  --white: #ffffff;
+  --radius-card: 22px;
+  --radius-btn: 50px;
+  --dim-unit: clamp(0.42px, 0.055vw, 0.65px);
+}
+
+/* ── SCROLL-REVEAL ANIMATIONS ── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  color: var(--text-body);
+  background: var(--bg-warm);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+}
+
+/* ======================================
+   HERO
+   ====================================== */
+.hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 8.5;
+  overflow: hidden;
+  background: var(--bg-warm);
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 0;
+}
+
+
+
+/* ---- NAVBAR ---- */
+.navbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  padding: 2rem 4rem;
+  transition: background 0.4s, box-shadow 0.4s, backdrop-filter 0.4s;
+}
+
+/* Glassmorphism effect on scroll */
+.navbar.scrolled {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem 4rem;
+  background: rgba(240, 233, 223, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo-img {
+  height: 28px;
+  width: auto;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.logo-img:hover {
+  transform: scale(1.06);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-body);
+  font-weight: 400;
+  font-size: 0.95rem;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--green);
+  border-radius: 1px;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active-link::after {
+  width: 100%;
+}
+
+.nav-links a:hover {
+  color: var(--green);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* ---- HERO CONTENT ---- */
+.hero-content {
+  position: absolute;
+  z-index: 2;
+  left: 4rem;
+  top: 20%;
+  max-width: 42%;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-content h1 {
+  font-weight: 500;
+  font-size: clamp(1.6rem, 2.8vw, 2.8rem);
+  color: #324D3F;
+  line-height: 1.25;
+  margin-bottom: clamp(1rem, 4vw, 2rem);
+}
+
+.hero-content h1 strong {
+  font-weight: 700;
+}
+
+.btn-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--green);
+  color: var(--white);
+  text-decoration: none;
+  font-style: italic;
+  font-size: 1rem;
+  padding: 0.85rem 2rem;
+  border-radius: var(--radius-btn);
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+  width: fit-content;
+  box-shadow: 0 4px 16px rgba(135, 163, 48, 0.25);
+}
+
+.btn-hero:hover {
+  background: var(--green-btn);
+  transform: translateX(5px);
+  box-shadow: 0 6px 24px rgba(135, 163, 48, 0.4);
+}
+
+/* ======================================
+   POR QUÉ LA LINK
+   ====================================== */
+.porque {
+  background: var(--bg-warm);
+  padding: 5rem 4rem 4rem;
+  text-align: center;
+}
+
+.porque h2 {
+  font-weight: 600;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  color: var(--text-dark);
+  margin-bottom: 3rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 2.2rem 1.8rem 2rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(50, 77, 63, 0.12);
+}
+
+.card-icon {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .card-icon {
+  transform: scale(1.12) rotate(-3deg);
+}
+
+.card-icon {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.card h3 {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+
+.card p {
+  font-size: 0.88rem;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+
+/* ======================================
+   PENSADA PARA TU RUTINA
+   ====================================== */
+.rutina {
+  background: var(--bg-warm);
+  height: 100vh;
+  padding: 2rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+.rutina h2 {
+  font-weight: 600;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  color: var(--text-dark);
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+  top: -2rem;
+}
+
+.rutina-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  transition: grid-template-columns 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dynamic expansion: hovered image grows, others shrink */
+.rutina-gallery:has(.rutina-img-wrap:nth-child(1):hover) {
+  grid-template-columns: 2.5fr 0.7fr 0.7fr;
+}
+
+.rutina-gallery:has(.rutina-img-wrap:nth-child(2):hover) {
+  grid-template-columns: 0.7fr 2.5fr 0.7fr;
+}
+
+.rutina-gallery:has(.rutina-img-wrap:nth-child(3):hover) {
+  grid-template-columns: 0.7fr 0.7fr 2.5fr;
+}
+
+.rutina-img-wrap {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  position: relative;
+  height: 60vh;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.4s;
+}
+
+.rutina-img-wrap:hover {
+  box-shadow: 0 12px 36px rgba(50, 77, 63, 0.15);
+}
+
+.rutina-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rutina-img-wrap:hover img {
+  transform: scale(1.04);
+}
+
+/* Nuevo estilo para el contenedor de texto (overlay) */
+.rutina-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 40%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+/* Estilo para el texto */
+.rutina-caption {
+  color: var(--white);
+  font-size: 1.1rem;
+  text-align: center;
+  font-weight: 500;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Efecto hover */
+.rutina-img-wrap:hover .rutina-overlay {
+  opacity: 1;
+}
+
+/* ======================================
+   CITA JOSHUA HON
+   ====================================== */
+.cita-joshua {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 480px;
+  height: 93vh;
+}
+
+.cita-left {
+  background: #324D3F;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4rem 4.5rem 6rem;
+  gap: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative accent line on the left */
+.cita-left::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15%;
+  height: 0;
+  width: 4px;
+  background: var(--green);
+  border-radius: 0 2px 2px 0;
+  transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cita-left:hover::before {
+  height: 70%;
+}
+
+.cita-quote {
+  font-weight: 600;
+  font-size: clamp(1.2rem, 2.5vw, 2.2rem);
+  color: var(--white);
+  line-height: 1.45;
+  font-style: normal;
+  border: none;
+  padding: 0;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  margin-top: 1rem;
+}
+
+.cita-left:hover .cita-quote {
+  transform: translateX(6px);
+}
+
+.cita-author {
+  margin-top: auto;
+  transition: opacity 0.4s;
+  opacity: 0.85;
+}
+
+.cita-left:hover .cita-author {
+  opacity: 1;
+}
+
+.cita-name {
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+
+.cita-role {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.65);
+  transition: color 0.3s;
+}
+
+.cita-left:hover .cita-role {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cita-right {
+  overflow: hidden;
+}
+
+.cita-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cita-right:hover .cita-photo {
+  transform: scale(1.04);
+}
+
+/* ======================================
+   DIMENSIONES
+   ====================================== */
+.dimensiones {
+  background: var(--bg-warm);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 4rem;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.dimensiones h2 {
+  font-weight: 600;
+  font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+  color: var(--green-dark);
+  margin: 0 auto 3rem auto;
+  max-width: 1100px;
+  position: relative;
+  top: -3rem;
+}
+
+.dimensiones-content {
+  display: flex;
+  gap: 4rem;
+  align-items: stretch;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.dim-block {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dim-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.dim-block:hover {
+  transform: translateY(-4px);
+}
+
+.dim-tag {
+  display: inline-block;
+  background: var(--green);
+  color: var(--white);
+  font-size: 0.9rem;
+  padding: 0.45rem 1.4rem;
+  border-radius: var(--radius-btn);
+  width: fit-content;
+  transition: box-shadow 0.3s, transform 0.3s;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.dim-tag:hover,
+.dim-tag:focus {
+  box-shadow: 0 4px 14px rgba(135, 163, 48, 0.35);
+  transform: scale(1.04);
+  outline: none;
+}
+
+/*
+  Wrapper sizing based on mathematical aspect ratio and PIL bounding box analysis:
+  - biciplegada aspect ratio: 1544 / 1018 = 1.5167
+  - biciverde aspect ratio: 1457 / 977 = 1.4913
+*/
+#dim-plegada .dim-inner {
+  width: calc(670 * var(--dim-unit));
+}
+
+#dim-abierta .dim-inner {
+  width: calc(850 * var(--dim-unit));
+}
+
+#dim-plegada .dim-img-wrap {
+  position: relative;
+  width: 100%;
+  height: calc(440 * var(--dim-unit));
+}
+
+#dim-abierta .dim-img-wrap {
+  position: relative;
+  width: 100%;
+  height: calc(570 * var(--dim-unit));
+}
+
+.dim-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.5s;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.06));
+}
+
+.dim-block:hover .dim-img {
+  transform: scale(1.03);
+  filter: drop-shadow(0 8px 24px rgba(50, 77, 63, 0.15));
+}
+
+.dim-line {
+  position: absolute;
+  pointer-events: none;
+  transition: opacity 0.4s;
+  opacity: 0;
+}
+
+.dim-label {
+  position: absolute;
+  font-size: 0.82rem;
+  color: var(--green-dark);
+  white-space: nowrap;
+  transition: opacity 0.4s;
+  opacity: 0;
+}
+
+.dim-tag:hover~.dim-img-wrap .dim-line,
+.dim-tag.active~.dim-img-wrap .dim-line,
+.dim-tag:hover~.dim-img-wrap .dim-label,
+.dim-tag.active~.dim-img-wrap .dim-label {
+  opacity: 1;
+}
+
+/* ════════════════════════════════════
+   PLEGADA
+   ════════════════════════════════════ */
+
+/* Vertical Line (73 cm): height is 451 * unit. */
+.dim-v-plegada {
+  left: 93%;
+  bottom: 0%;
+  height: calc(451 * var(--dim-unit));
+  width: auto;
+}
+
+/* Label "73 cm": positioned right of the vertical line */
+.dim-label-v1 {
+  left: calc(96% + 12px);
+  top: 45%;
+}
+
+/* Horizontal Line (80 cm): width is 480 * unit. */
+.dim-h-plegada {
+  left: 15%;
+  bottom: -10%;
+  width: calc(480 * var(--dim-unit));
+  height: auto;
+}
+
+/* Label "80 cm": centered under the horizontal line */
+.dim-label-h1 {
+  left: calc(15% + (71.05% / 2));
+  transform: translateX(-50%);
+  bottom: calc(-10% - 25px);
+}
+
+/* Diagonal Line (39.5 cm): width is 48 * unit. */
+.dim-d-plegada {
+  left: calc(13% - (48 * var(--dim-unit)));
+  bottom: 0%;
+  width: calc(48 * var(--dim-unit));
+  height: auto;
+}
+
+/* Label "39.5 cm": positioned left of the diagonal line */
+.dim-label-d1 {
+  left: calc(13.5% - (48 * var(--dim-unit)) - 55px);
+  bottom: calc(0% + 5px);
+}
+
+/* ════════════════════════════════════
+   ABIERTA
+   ════════════════════════════════════ */
+
+/* Vertical Line (110 cm): height is 553.69 * unit. */
+.dim-v-abierta {
+  left: 100%;
+  bottom: 0%;
+  height: calc(553.69 * var(--dim-unit));
+  width: auto;
+}
+
+/* Label "110 cm" */
+.dim-label-v2 {
+  left: calc(102% + 12px);
+  top: 45%;
+}
+
+/* Horizontal Line (159 cm): width is 779 * unit. */
+.dim-h-abierta {
+  left: 5.08%;
+  bottom: -8%;
+  width: calc(779 * var(--dim-unit));
+  height: auto;
+}
+
+/* Label "159 cm" */
+.dim-label-h2 {
+  left: calc(5.08% + (91.42% / 2));
+  transform: translateX(-50%);
+  bottom: calc(-8% - 25px);
+}
+
+/* ======================================
+   ENCONTRÁ TU COLOR
+   ====================================== */
+.colores {
+  background: var(--bg-warm);
+  padding: 0 4rem;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.colores-content {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 5rem;
+}
+
+.colores-img-wrap {
+  flex: 0 0 55%;
+  max-width: 600px;
+}
+
+.colores-img-wrap img {
+  width: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-card);
+  transition: opacity 0.3s;
+}
+
+.colores-text {
+  flex: 1;
+}
+
+.colores-text h2 {
+  font-weight: 600;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  color: var(--green-dark);
+  margin-bottom: 0.6rem;
+}
+
+.colores-text p {
+  font-size: 0.95rem;
+  color: var(--text-body);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.color-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.color-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  padding: 0.6rem 2rem;
+  border-radius: var(--radius-btn);
+  border: 3px solid transparent;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 0.95rem;
+  cursor: pointer;
+  color: var(--text-dark);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.color-btn:hover {
+  transform: scale(1.04);
+}
+
+.color-btn.active {
+  border-color: var(--white);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.22);
+  transform: scale(1.06);
+}
+
+.color-btn-beige {
+  background: #c9b89a;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.color-btn-lima {
+  background: #8dc63f;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.color-btn-celeste {
+  background: #5bacd1;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.color-btn-rojo {
+  background: #d94032;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ======================================
+   RESEÑAS CAROUSEL
+   ====================================== */
+.resenas {
+  background: var(--bg-warm);
+  padding: 0 4rem;
+  text-align: center;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.resenas h2 {
+  font-weight: 600;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  color: var(--green-dark);
+  margin-bottom: 3rem;
+  width: 100%;
+  position: relative;
+  top: -2.5rem;
+}
+
+.resenas-carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 780px;
+  width: 100%;
+  margin: 0 auto 2rem;
+  gap: 0;
+}
+
+.resena-track {
+  flex: 1;
+  min-height: 320px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resena-slide {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  animation: fadeIn 0.35s ease;
+  width: 100%;
+}
+
+.resena-slide.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.resena-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+  border: 3px solid var(--bg-card);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.resena-avatar-placeholder {
+  background: var(--green-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-weight: 600;
+  font-size: 1.6rem;
+}
+
+.resena-nombre {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+
+.resena-lugar {
+  font-size: 0.85rem;
+  color: var(--text-body);
+  margin-bottom: 0.75rem;
+}
+
+.resena-texto {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  line-height: 1.7;
+  margin-bottom: 0.75rem;
+}
+
+.resena-estrellas {
+  width: 140px;
+  margin: 0 auto;
+}
+
+/* Arrows */
+.resena-arrow {
+  background: transparent;
+  border: none;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 0 1rem;
+  padding: 0;
+  transition: transform 0.2s;
+}
+
+.resena-arrow:hover {
+  transform: scale(1.07);
+}
+
+.resena-arrow img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+/* Dots */
+.resena-dots {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-top: 5rem;
+}
+
+.rdot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #c8bfb2;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  padding: 0;
+}
+
+.rdot.active {
+  background: var(--green);
+  transform: scale(1.2);
+}
+
+/* ======================================
+   ACCESORIOS
+   ====================================== */
+.accesorios {
+  background: var(--bg-warm);
+  padding: 0 4rem;
+  text-align: center;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.acc-header {
+  margin-top: 0;
+  margin-bottom: 6rem;
+  text-align: center;
+}
+
+.accesorios h2 {
+  font-weight: 600;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  color: var(--text-dark);
+  margin-bottom: 0.75rem;
+  width: 100%;
+}
+
+.acc-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-body);
+  margin-bottom: 3rem;
+  line-height: 1.65;
+  width: 100%;
+}
+
+.acc-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.2rem;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  align-items: start;
+  min-height: 320px;
+}
+
+.acc-card {
+  background: var(--white);
+  border-radius: var(--radius-card);
+  padding: 1.8rem 1.2rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  text-align: center;
+  transition: transform 0.5 ease,
+    box-shadow 0.5 ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.acc-card:hover {
+  transform: translateY(4-px);
+  box-shadow: 0 10px 25px rgba(50, 77, 63, 0.08);
+}
+
+.acc-img {
+  width: 100%;
+  max-width: 130px;
+  height: 120px;
+  object-fit: contain;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.acc-card:hover .acc-img {
+  transform: scale(1.06);
+}
+
+.acc-img {
+  width: 100%;
+  max-width: 130px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.acc-card h3 {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+/* Description hidden by default, revealed on hover */
+.acc-desc {
+  font-size: 0.78rem;
+  color: #324D3F;
+  line-height: 1.4;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.3s ease;
+}
+
+.acc-card:hover .acc-desc {
+  max-height: 60px;
+  opacity: 1;
+}
+
+.acc-card-more {
+  background: var(--white);
+  justify-content: center;
+  height: 215px;
+}
+
+.acc-card-more p {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+.acc-card-more strong {
+  font-weight: 600;
+}
+
+.acc-arrow {
+  width: 48px;
+  height: 48px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.acc-card-more:hover .acc-arrow {
+  transform: translateX(4px);
+}
+
+/* ======================================
+   NEWSLETTER BANNER
+   ====================================== */
+.newsletter {
+  background: var(--bg-warm);
+  padding: 0 4rem 0;
+}
+
+.newsletter-inner {
+  background: #324D3F;
+  border-radius: 18px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.4rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  box-shadow: 0 8px 32px rgba(50, 77, 63, 0.18);
+  transition: box-shadow 0.4s;
+}
+
+.newsletter-inner:hover {
+  box-shadow: 0 12px 44px rgba(50, 77, 63, 0.25);
+}
+
+.newsletter-left {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.nl-icon {
+  width: 50px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.nl-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+
+.nl-sub {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.nl-form {
+  display: flex;
+  gap: 0;
+  background: var(--white);
+  border-radius: var(--radius-btn);
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.nl-input {
+  border: none;
+  outline: none;
+  padding: 0.75rem 1.5rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  background: transparent;
+  width: 220px;
+}
+
+.nl-btn {
+  background: var(--green);
+  color: var(--white);
+  border: none;
+  padding: 0.75rem 1.6rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: var(--radius-btn);
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+  white-space: nowrap;
+}
+
+.nl-btn:hover {
+  background: var(--green-btn);
+  transform: scale(1.04);
+  box-shadow: 0 4px 18px rgba(135, 163, 48, 0.35);
+}
+
+/* ======================================
+   FOOTER
+   ====================================== */
+.footer {
+  background: var(--bg-warm);
+  padding: 3rem 4rem 0;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 4rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid #d0c8be;
+}
+
+.footer-brand {
+  flex: 0 0 200px;
+}
+
+.footer-logo-wrap {
+  margin-bottom: 0.75rem;
+}
+
+.footer-logotern-img {
+  height: 44px;
+  width: auto;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.4s;
+}
+
+.footer-logotern-img:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 2px 8px rgba(50, 77, 63, 0.2));
+}
+
+.footer-tagline {
+  font-size: 0.82rem;
+  color: var(--text-body);
+  line-height: 1.55;
+  transition: color 0.3s;
+}
+
+.footer-brand:hover .footer-tagline {
+  color: var(--text-dark);
+}
+
+.footer-cols {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.footer-col-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  margin-bottom: 0.9rem;
+  transition: color 0.3s;
+}
+
+.footer-col:hover .footer-col-title {
+  color: var(--green);
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-col ul a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  color: var(--text-body);
+  transition: color 0.3s, transform 0.3s;
+  display: inline-block;
+  position: relative;
+}
+
+.footer-col ul a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--green);
+  border-radius: 1px;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-col ul a:hover {
+  color: var(--green);
+  transform: translateX(3px);
+}
+
+.footer-col ul a:hover::after {
+  width: 100%;
+}
+
+/* Bottom bar */
+.footer-bottom {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.4rem 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.footer-bottom p {
+  font-size: 0.8rem;
+  color: #9a9088;
+}
+
+.footer-bottom a {
+  color: #9a9088;
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.footer-bottom a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--green-dark);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-bottom a:hover {
+  color: var(--green-dark);
+}
+
+.footer-bottom a:hover::after {
+  width: 100%;
+}
+
+/* Estado expandido que activaremos con JS */
+.rutina-img-wrap.expandida {
+  height: 60vh !important;
+  /* Crece el alto */
+  transition: height 0.5s ease;
+}
+
+.rutina-img-wrap.expandida .rutina-overlay {
+  opacity: 1;
+  /* Muestra el texto cuando esté expandida */
+}
+
+/* ======================================
+   RESPONSIVE
+   ====================================== */
+@media (max-width: 1024px) {
+  .cita-joshua {
+    grid-template-columns: 1fr;
+  }
+
+  .cita-right {
+    height: 380px;
+  }
+
+  .footer-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .acc-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .rutina-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .dimensiones-content {
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .colores-content {
+    flex-direction: column;
+  }
+
+  .resenas-carousel {
+    max-width: 100%;
+  }
+
+  .hero {
+    aspect-ratio: 16/10;
+  }
+
+  .hero-content {
+    left: 2rem;
+    bottom: 10%;
+    max-width: 65%;
+  }
+
+  .newsletter-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .hero-content {
+    padding: 2rem 1.5rem;
+  }
+
+  .porque,
+  .rutina,
+  .colores,
+  .dimensiones,
+  .accesorios,
+  .resenas,
+  .newsletter,
+  .footer {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .acc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .footer-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cita-left {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .nl-input {
+    width: 140px;
+  }
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  /* ¡CLAVE! Evita que el menú oculto a la derecha estire la pantalla en los celulares */
+}
+
+/* ======================================
+   MEDIA QUERIES (Celulares - Diseño Final)
+   ====================================== */
+@media (max-width: 768px) {
+
+  /* --- 1. PANTALLA COMPLETA --- */
+  .hero {
+    aspect-ratio: auto;
+    min-height: 100vh;
+    /* 100vh significa el 100% del alto de la pantalla */
+  }
+
+  /* --- 2. MENÚ SUPERIOR --- */
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    /* Forzamos el 100% matemático de la pantalla visible */
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    /* Obliga a que los paddings se calculen hacia adentro */
+
+    /* Le damos un 6% a la derecha para asegurarle un margen seguro al ícono */
+    padding: 1rem 6% 1rem 5%;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 99999;
+    transition: transform 0.3s ease;
+  }
+
+  .navbar.ocultar {
+    transform: translateY(-100%);
+    /* Desplaza la barra hacia arriba */
+  }
+
+  .navbar:has(.nav-links.activo) {
+    transform: none !important;
+    top: 0 !important;
+    padding: 1rem 5% !important;
+  }
+
+  .menu-toggle {
+    display: flex;
+    /* Cambiado a flex para contener perfectamente las líneas */
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--text-dark);
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    width: auto;
+    height: auto;
+  }
+
+  /* --- PANEL LATERAL (MENÚ PROFESIONAL) --- */
+  .nav-links {
+    position: fixed;
+    top: 0 !important;
+    right: -300px;
+    width: 280px;
+    height: 100vh;
+    height: 100dvh;
+    /* Asegura el fondo completo en navegadores móviles */
+    background-color: #f0e9df;
+    display: flex;
+    flex-direction: column;
+    padding: 80px 2rem 2rem;
+    transition: right 0.4s ease;
+    z-index: 100000;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+  }
+
+  .nav-links.activo {
+    right: 0;
+
+  }
+
+  .nav-links a {
+    font-size: 1.2rem;
+    padding: 1.5rem 0;
+    text-align: left;
+    /* Alineado a la izquierda */
+    color: #324D3F;
+    /* Texto blanco para contraste */
+    text-transform: none;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+  }
+
+  /* El color verde al pasar el mouse (o estar activo) */
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: #a8c660;
+    /* Reemplaza con tu tono de verde clarito */
+  }
+
+  /* --- 3. IMAGEN ANCLADA ABAJO --- */
+  .hero-img {
+    object-fit: cover;
+    object-position: center bottom;
+    /* Asegura que la bici y el piso siempre se vean abajo */
+  }
+
+  /* --- 4. TEXTOS EN EL CIELO (Arriba a la izquierda) --- */
+  .hero-content {
+    left: 6%;
+    top: 13%;
+    /* Lo ubicamos más arriba, en la zona del cielo de la foto */
+    bottom: auto;
+    /* Anulamos cualquier anclaje inferior */
+    max-width: 85%;
+    text-align: center;
+    align-items: center;
+  }
+
+  .hero-content h1 {
+    font-size: 1.8rem;
+    /* Tamaño proporcional para que se vea como en tu boceto */
+    color: var(--text-dark);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-content h1 strong {
+    color: var(--text-dark);
+  }
+
+  .btn-hero {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+  }
+
+  /* --- ARREGLO PARA LA SECCIÓN "POR QUÉ LA LINK" --- */
+  .porque {
+    padding: 6rem 8% 2rem;
+    /* Ajustamos el padding lateral a 5% para que no se pegue a los bordes */
+  }
+
+  .porque h2 {
+    margin-bottom: 2rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    /* Cambia a 1 sola columna en celulares */
+    gap: 1rem;
+    /* Un poco menos de espacio entre ellas */
+    width: 80%;
+    margin: 0 auto;
+  }
+
+  .card {
+    padding: 1rem 1.8rem;
+    /* Achicamos un poco el padding interno de las tarjetas */
+    text-align: left;
+    /* En móviles queda mejor centrado */
+    align-items: flex-start;
+    /* Centra el icono y el texto */
+  }
+
+  .card h3 {
+    margin-bottom: -0.3rem;
+    /* Poné un valor chico para acercar el texto */
+  }
+
+  .card p {
+    max-width: 80%;
+  }
+
+  /* --- AJUSTES PARA LA SECCIÓN "PENSADA PARA TU RUTINA" (MÓVIL) --- */
+  .rutina {
+    height: auto;
+    min-height: auto;
+    /* Quitamos el 100vh que causaba problemas */
+    padding: 2rem 5%;
+    /* Ajustamos padding para móvil */
+    margin-top: 3.5rem;
+  }
+
+  .rutina h2 {
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+    /* Al quitar el position: relative y top: -2rem del CSS general, 
+       esta sección dejará de invadir espacios ajenos */
+  }
+
+  .rutina-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .rutina-img-wrap {
+    height: 20vh;
+    /* Altura fija razonable para que se vean bien las fotos */
+    min-height: 180px;
+    transition: height 0.5s ease;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Cuando una se expande, le damos más altura */
+  .rutina-img-wrap.expandida {
+    height: 265px !important;
+  }
+
+  /* Ajusta el tamaño del texto dentro del overlay en móvil */
+  .rutina-overlay p,
+  .rutina-overlay {
+    font-size: 0.9rem !important;
+
+  }
+
+  .dimensiones {
+    height: auto;
+    /* Permitimos que la sección crezca según el contenido */
+    padding: 3rem 5%;
+  }
+
+  .dimensiones h2 {
+    top: 0;
+    /* Quitamos el desfase de la versión PC */
+    margin-bottom: 5rem;
+  }
+
+  .dimensiones-content {
+    flex-direction: column;
+    /* Apilamos las dos bicicletas verticalmente */
+    gap: 3rem;
+  }
+
+  .dim-block {
+    width: 100%;
+  }
+
+  .dim-inner {
+    width: 100% !important;
+    /* Forzamos el ancho al 100% */
+    align-items: center;
+    /* Centramos el botón y la imagen */
+  }
+
+  .dim-tag {
+    width: 120px;
+    align-self: flex-start;
+    margin-left: 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Ajuste de escala para que las medidas se vean bien en móvil */
+  .dim-img-wrap {
+    align-self: center;
+    width: 80%;
+  }
+
+  /* ════════════════════════════════════
+     DIMENSIONES - MÓVIL (SOBRESCRITURA)
+     ════════════════════════════════════ */
+
+  /* PLEGADA */
+  /* Vertical Line (73 cm) */
+  .dim-v-plegada {
+    left: 80% !important;
+    bottom: 0% !important;
+    height: calc(400 * var(--dim-unit)) !important;
+    /* Ajusta este multiplicador */
+  }
+
+  .dim-label-v1 {
+    left: calc(80% + 12px) !important;
+    top: 45% !important;
+  }
+
+  /* Horizontal Line (80 cm) */
+  .dim-h-plegada {
+    left: 30% !important;
+    bottom: -10% !important;
+    width: calc(400 * var(--dim-unit)) !important;
+  }
+
+  .dim-label-h1 {
+    left: calc(15% + (71.05% / 2)) !important;
+    bottom: calc(-10% - 25px) !important;
+  }
+
+  /* Diagonal Line (39.5 cm) */
+  .dim-d-plegada {
+    left: calc(20% - (40 * var(--dim-unit))) !important;
+    bottom: 0% !important;
+    width: calc(40 * var(--dim-unit)) !important;
+  }
+
+  .dim-label-d1 {
+    left: calc(20% - (40 * var(--dim-unit)) - 55px) !important;
+    bottom: calc(0% + 5px) !important;
+  }
+
+  /* ABIERTA */
+  /* Vertical Line (110 cm) */
+  .dim-v-abierta {
+    left: 100% !important;
+    bottom: 0% !important;
+    height: calc(500 * var(--dim-unit)) !important;
+  }
+
+  .dim-label-v2 {
+    left: calc(102% + 12px) !important;
+    top: 45% !important;
+  }
+
+  /* Horizontal Line (159 cm) */
+  .dim-h-abierta {
+    left: 5.08% !important;
+    bottom: -8% !important;
+    width: calc(700 * var(--dim-unit)) !important;
+  }
+
+  .dim-label-h2 {
+    left: calc(5.08% + (91.42% / 2)) !important;
+    bottom: calc(-8% - 25px) !important;
+  }
+
+  /* Ajuste específico para la bici abierta */
+  #dim-abierta .dim-img-wrap {
+    width: 80% !important;
+    /* Estaba al 90% por defecto, esto la hará un 10% más chica */
+    left: -8%;
+  }
+
+  /* Ajuste para separar el bloque de la Bici Abierta del de la Plegada */
+  #dim-abierta {
+    margin-top: 3rem;
+    /* Aumenta este valor para darle más o menos distancia */
+  }
+
+  .accesorios {
+    height: auto;
+    padding: 3rem 0 6rem;
+    /* Quitamos el padding lateral para que las tarjetas puedan llegar hasta los bordes al deslizar */
+    position: relative;
+    z-index: 5;
+  }
+
+  .acc-header {
+    margin-bottom: 2rem;
+    padding: 0 10%;
+    /* Le devolvemos el padding solo al título para que quede alineado */
+  }
+
+  /* 1. TRANSFORMAMOS LA GRID EN UN CONTENEDOR HORIZONTAL */
+  .acc-grid {
+    display: flex;
+    overflow-x: auto;
+    /* Permite el scroll horizontal */
+    scroll-snap-type: x mandatory;
+    /* ¡CLAVE! Hace el efecto imán de carrusel */
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    /* Suavidad extra en iOS */
+    gap: 1.2rem;
+    padding: 1rem 10%;
+    /* El 10% lateral centra la primera tarjeta y deja ver un "pedacito" de la que viene */
+  }
+
+  /* Ocultamos la barra de scroll horrible del navegador para mantenerlo limpio */
+  .acc-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 2. RECONFIGURAMOS LAS TARJETAS COMO SLIDES */
+  .acc-card {
+    flex: 0 0 80%;
+    /* Cada tarjeta ocupa el 80% del ancho de la pantalla */
+    scroll-snap-align: center;
+    /* Se alinean perfectamente al centro al soltar el dedo */
+    height: auto;
+    /* Dejamos que crezca según el texto */
+    min-height: 380px;
+    /* Un alto base para que no salte el diseño al mostrar la descripción */
+    padding: 2.5rem 1.5rem;
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 3. IMÁGENES MÁS GRANDES (Como en tu mockup) */
+  .acc-img {
+    max-width: 180px;
+    height: 180px;
+    margin-bottom: 1.5rem;
+    object-fit: contain;
+  }
+
+  .acc-desc {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+
+  /* Si usás JS para alternar la clase activa al scrollear o clickear */
+  .acc-card.active .acc-desc {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* 4. LA TARJETA "VER MÁS" AHORA ES EL ÚLTIMO SLIDE DEL CARRUSEL */
+  .acc-card-more {
+    flex: 0 0 80%;
+    scroll-snap-align: center;
+    height: auto;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    /* Cambiado a columna para que combine con el resto */
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 2.5rem;
+    /* Más separación respecto a la tarjeta de arriba */
+    position: relative;
+    z-index: 10;
+    /* Nos aseguramos de que queden por encima de cualquier fondo */
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    background-color: #ccd5ae;
+    /* Verde clarito apagado */
+    border-radius: 50%;
+  }
+
+  .dot.active {
+    background-color: #606c38;
+    /* Verde oscuro activo */
+  }
+
+  /* ======================================
+   CITA JOSHUA HON - ADAPTACIÓN MÓVIL
+   ====================================== */
+
+  .cita-joshua {
+    display: flex;
+    flex-direction: column;
+    /* Cambiado a columna para apilar */
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100vh;
+    margin-top: 0 !important;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* La imagen va primero en el HTML, así que con flex-direction: column
+     se posicionará arriba automáticamente */
+  .cita-right {
+    flex: 1;
+    /* Ocupa el 50% superior */
+    width: 100%;
+    overflow: hidden;
+    order: 1;
+    /* Asegura que vaya primero */
+  }
+
+  .cita-left {
+    flex: 0.8;
+    /* Ocupa el 50% inferior */
+    background: #324D3F;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 3rem 2rem 2rem 2rem;
+    gap: 1rem;
+    position: relative;
+    order: 2;
+    /* Asegura que vaya después */
+  }
+
+  /* --- RESTO DE AJUSTES --- */
+  .cita-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .cita-left::before {
+    display: none;
+  }
+
+  .cita-quote {
+    font-size: 1.40rem;
+    line-height: 1.4;
+    margin-top: 0;
+    transform: none !important;
+  }
+
+  .cita-author {
+    margin-top: auto;
+    opacity: 1;
+  }
+
+  .cita-name {
+    font-size: 1.2rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .cita-role {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* --- AJUSTES PARA LA SECCIÓN RESEÑAS (MÓVIL) --- */
+  .resenas {
+    height: auto;
+    /* Quitamos el 100vh fijo */
+    padding: 5rem 5% 4rem;
+    justify-content: flex-start;
+    /* Alineamos arriba */
+  }
+
+  .resenas h2 {
+    font-size: 1.4rem;
+    margin-bottom: 4rem;
+    top: 0;
+    /* Quitamos el desfase que tenías en escritorio */
+  }
+
+  .resenas-carousel {
+    position: relative;
+    padding: 0;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .resena-track {
+    min-height: 350px;
+    /* Aseguramos espacio suficiente */
+  }
+
+  .resena-texto br {
+    display: none;
+  }
+
+  .resena-texto {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    padding: 0 1rem;
+    margin: 1.5rem auto 1rem;
+    width: 100%;
+    max-width: 330px;
+    text-align: center;
+    display: block;
+
+  }
+
+  /* Ocultamos flechas en móvil si es necesario, o las hacemos más chicas */
+  .resena-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-bottom: 0;
+  }
+
+  .resena-arrow-left {
+    display: none;
+  }
+
+  /* Posicionadas fuera del track */
+  .resena-arrow-right {
+
+    display: none;
+  }
+
+  .resena-arrow img {
+    width: 25px;
+  }
+
+  /* Ajustamos los puntos para que no queden tan abajo */
+  .resena-dots {
+    margin-top: 5rem;
+  }
+
+  /* --- AJUSTES PARA LA SECCIÓN COLORES (MÓVIL) --- */
+  .colores {
+    height: auto;
+    /* Quitamos el 100vh para que se adapte al contenido */
+    padding: 3rem 5%;
+  }
+
+  .colores-content {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .colores-img-wrap {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .colores-text {
+    width: 100%;
+  }
+
+  .colores-text h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .colores-text p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    max-width: 260px;
+    margin: 0 auto 1.5rem;
+    margin-bottom: 5rem;
+    text-align: center;
+  }
+
+  /* Ajustamos botones para que se vean mejor en móvil */
+  .color-btns {
+    flex-direction: row;
+    /* Los ponemos en una fila para no ocupar tanto verticalmente */
+    flex-wrap: wrap;
+    /* Si son muchos, pasan a la siguiente línea */
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .color-btn {
+    width: auto;
+    /* Que el botón se adapte al texto */
+    padding: 0.5rem 1.2rem;
+    font-size: 0.85rem;
+  }
+
+  /* --- AJUSTES NEWSLETTER (MÓVIL) --- */
+  .newsletter {
+    padding: 4rem 5% 2rem;
+  }
+
+  .newsletter-inner {
+    padding: 2rem;
+    gap: 1.5rem;
+    flex-direction: column;
+    /* Apilamos contenido y formulario */
+    text-align: center;
+  }
+
+  .newsletter-left {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .nl-form {
+    width: 100%;
+    /* Ocupa el ancho total */
+  }
+
+  .nl-input {
+    width: 100%;
+    /* El input crece para rellenar */
+  }
+
+  /* --- AJUSTES FOOTER (MÓVIL) --- */
+  .footer {
+    padding: 3rem 5% 0;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    /* Apilamos logo y columnas */
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .footer-brand {
+    flex: none;
+    width: 100%;
+  }
+
+  .footer-cols {
+    grid-template-columns: repeat(2, 1fr);
+    /* 2 columnas en vez de 4 */
+    gap: 2rem;
+    text-align: left;
+    /* Alineamos links a la izquierda para leer mejor */
+  }
+
+  .footer-col ul a:hover {
+    transform: none;
+    /* Desactivamos el movimiento lateral en móvil */
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+    padding-bottom: 3rem;
+  }
+}
